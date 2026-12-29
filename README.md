@@ -14,7 +14,7 @@ DuoBoy comes with no commercial games. Add `.gb`, `.gbc` and `.gba` files you ha
 You need a Mac with Apple silicon, Xcode 27.1 or later (26 works, without the fold), and `brew install cmake xcodegen`.
 
 ```sh
-git clone --recursive <this repository>
+git clone --recursive https://github.com/jameskennedy1997/DuoBoy.git
 cd DuoBoy
 xcodegen generate
 open DuoBoy.xcodeproj
@@ -39,5 +39,7 @@ To run it on a phone, make a `Local.xcconfig` as described in `Config.xcconfig`.
 ## Credits and licence
 
 Emulation is by [mGBA](https://mgba.io) 0.11.0 (MPL-2.0), unmodified, in `Vendor/mgba`. mGBA includes inih (New BSD).
+
+DuoBoy's own code is under the [Mozilla Public License 2.0](LICENSE).
 
 DuoBoy is an independent project, not made, sponsored or approved by Nintendo or Apple. Game Boy is a trademark of Nintendo. iPhone is a trademark of Apple.
