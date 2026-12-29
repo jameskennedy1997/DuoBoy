@@ -1,0 +1,5 @@
+// To run DuoBoy on your own phone, put your team and an app ID of your own in Local.xcconfig, which git ignores:
+//   DEVELOPMENT_TEAM = ABCDE12345
+//   PRODUCT_BUNDLE_IDENTIFIER = com.example.duoboy
+PRODUCT_BUNDLE_IDENTIFIER = local.duoboy.app
+#include? "Local.xcconfig"

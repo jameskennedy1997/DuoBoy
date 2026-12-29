@@ -1,0 +1,65 @@
+name: DuoBoy
+options:
+  bundleIdPrefix: local.duoboy
+  deploymentTarget: { iOS: "26.0" }
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+targets:
+  DuoBoy:
+    type: application
+    platform: iOS
+    sources: [App]
+    preBuildScripts:
+      - name: Build mGBA core
+        basedOnDependencyAnalysis: false
+        script: |
+          [ -f "$SRCROOT/build/lib/$PLATFORM_NAME/libmgba.a" ] && exit 0
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          env -i PATH="$PATH" HOME="$HOME" DEVELOPER_DIR="$DEVELOPER_DIR" "$SRCROOT/scripts/build-core.sh" "$PLATFORM_NAME"
+    settings:
+      base:
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5"
+        SWIFT_OBJC_BRIDGING_HEADER: App/Bridge/Bridging.h
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/build/core-$(PLATFORM_NAME)/include", "$(SRCROOT)/Vendor/mgba/include"]
+        LIBRARY_SEARCH_PATHS: ["$(SRCROOT)/build/lib/$(PLATFORM_NAME)"]
+        OTHER_LDFLAGS: ["-lmgba"]
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+        ARCHS: arm64
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        DUO_FLAG[sdk=iphone*27.1*]: DUO_SDK
+        DUO_FLAG[sdk=iphone*27.2*]: DUO_SDK
+        DUO_FLAG[sdk=iphone*27.3*]: DUO_SDK
+        DUO_FLAG[sdk=iphone*27.4*]: DUO_SDK
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(DUO_FLAG)"
+      configs:
+        Debug: { SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG $(DUO_FLAG)" }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: DuoBoy
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.games
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: local.duoboy.rom
+            UTTypeDescription: Game Boy game
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification: { public.filename-extension: [gb, gbc, gba] }
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Game Boy game
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [local.duoboy.rom]

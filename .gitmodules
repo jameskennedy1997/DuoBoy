@@ -1,0 +1,3 @@
+[submodule "Vendor/mgba"]
+	path = Vendor/mgba
+	url = https://github.com/mgba-emu/mgba.git

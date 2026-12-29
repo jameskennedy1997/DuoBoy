@@ -1,0 +1,12 @@
+build/
+*.xcodeproj/
+Local.xcconfig
+.DS_Store
+__pycache__/
+# Games and saves
+*.gb
+*.gbc
+*.gba
+*.sav
+!App/Resources/Demo.gbc
+!App/Resources/DemoAdvance.gba
