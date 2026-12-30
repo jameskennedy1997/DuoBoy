@@ -63,7 +63,7 @@ enum Retro {
     static let bezel = rgb(0x54556A), bezelInk = rgb(0xC6C2B7), stickerInk = rgb(0x3A3B4C)
     static let pad = rgb(0x2A2A2F), padDown = rgb(0x55555E)
     static let lampOn = rgb(0xF23A3A), lampOff = rgb(0x5B2230)
-    static let lcd = rgb(0x9BAA3C), lcdInk = rgb(0x33431C)
+    static let lcd = rgb(0x9BAA3C), lcdInk = rgb(0x33431C), tear = rgb(0x2F7FD6)
     static let cartridge = rgb(0x85837C), cartridgeColor = rgb(0x4B7A78), cartridgeAdvance = rgb(0x4A4672), sticker = rgb(0xF1ECDD)
 
     static func rgb(_ v: UInt32) -> UIColor { darker(v, 0) }
