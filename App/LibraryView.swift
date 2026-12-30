@@ -36,7 +36,7 @@ struct LibraryView: View {
         }
         .onChange(of: phase, initial: true) {
             guard phase == .active else { return }
-            library.refresh()  // files may have been added in the Files app
+            library.refresh()  // files may have been added from a computer
             if !coloring { ShellChoice.shared.updateIcon() }
         }
         .onOpenURL { library.add([$0]) }

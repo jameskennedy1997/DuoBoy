@@ -20,7 +20,7 @@ targets:
     settings:
       base:
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "3"
+        CURRENT_PROJECT_VERSION: 4
         SWIFT_VERSION: "5"
         SWIFT_OBJC_BRIDGING_HEADER: App/Bridge/Bridging.h
         CLANG_CXX_LANGUAGE_STANDARD: c++17
@@ -45,7 +45,9 @@ targets:
         UIFileSharingEnabled: true
         GCSupportsControllerUserInteraction: true
         GCSupportedGameControllers: [{ ProfileName: ExtendedGamepad }]
-        LSSupportsOpeningDocumentsInPlace: true
+        # Keep this off while file sharing is on. With both, the system's file picker hangs on iOS 27.2.1,
+        # so no games can be added. Saves can still be reached from a computer.
+        LSSupportsOpeningDocumentsInPlace: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UTImportedTypeDeclarations:
           - UTTypeIdentifier: local.duoboy.rom

@@ -6,13 +6,14 @@ struct Game: Identifiable, Hashable {
     var name: String { url.deletingPathExtension().lastPathComponent }
 }
 
-/// Games live in Documents/Games and saves in Documents/Saves, both visible in the Files app.
+/// Games live in Documents/Games and saves in Documents/Saves, both reachable from a computer over a cable.
 @Observable final class Library {
     private(set) var games: [Game] = []
     var error: String?
 
     private static let documents = URL.documentsDirectory
     private static let gamesDir = documents.appending(path: "Games")
+    private static let inbox = documents.appending(path: "Inbox")
     private static let savesDir = documents.appending(path: "Saves")
     private static let statesDir = URL.applicationSupportDirectory.appending(path: "States")
     private static let advanceSavesDir = savesDir.appending(path: "Advance")
@@ -55,7 +56,13 @@ struct Game: Identifiable, Hashable {
                 continue
             }
             let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            defer {
+                if scoped { url.stopAccessingSecurityScopedResource() }
+                // Games opened from other apps arrive as a copy in the inbox, which is ours to clear.
+                if url.deletingLastPathComponent().standardizedFileURL.path == Self.inbox.standardizedFileURL.path {
+                    try? FileManager.default.removeItem(at: url)
+                }
+            }
             let target = Self.gamesDir.appending(path: url.lastPathComponent)
             if FileManager.default.fileExists(atPath: target.path) {
                 error = "“\(url.lastPathComponent)” is already in your library."
