@@ -4,7 +4,7 @@ Game Boy, Game Boy Color and Game Boy Advance for iPhone Duo: the game above the
 
 - Carries on where you left off, with four save slots for each game
 - Bluetooth controllers
-- Twelve shells, from earthy plastics to see-through ones
+- Twelve shells, from earthy plastics to see-through ones, each with its own app icon
 - Close the phone and it pauses, with a lid to match
 
 DuoBoy comes with no commercial games. Add `.gb`, `.gbc` and `.gba` files you have the right to use, from the app or the Files app.
@@ -33,6 +33,7 @@ To run it on a phone, make a `Local.xcconfig` as described in `Config.xcconfig`.
 - `App/Retro.swift`, `App/ShellBody.swift`: the shell colours, the see-through plastic and the colour picker
 - `App/SlotList.swift`: save slots. Slot 0 is the moment before the last load, for undoing it
 - `App/Gamepad.swift`: Bluetooth controllers
+- `scripts/make-icon.swift`: draws the app icons from the shells in `App/Retro.swift`
 - `project.yml`: generates the Xcode project: `xcodegen generate`
 - `scripts/test-core.sh`: tests the emulator on the Mac with the cartridges in `TestROM/`
 

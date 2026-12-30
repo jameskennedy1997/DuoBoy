@@ -23,7 +23,7 @@ struct LibraryView: View {
         }
         .background { ShellBody(isFaint: true).ignoresSafeArea() }
         .preferredColorScheme(Retro.plastic.isDark ? .dark : .light)
-        .sheet(isPresented: $coloring) { ShellPicker() }
+        .sheet(isPresented: $coloring, onDismiss: { ShellChoice.shared.updateIcon() }) { ShellPicker() }
         .sheet(isPresented: $readingAbout) { AboutView() }
         .fontDesign(.monospaced)
         .tint(Color(Retro.berry))
@@ -34,7 +34,11 @@ struct LibraryView: View {
             case .failure(let e): library.error = e.localizedDescription
             }
         }
-        .onChange(of: phase) { if phase == .active { library.refresh() } }  // files may have been added in the Files app
+        .onChange(of: phase, initial: true) {
+            guard phase == .active else { return }
+            library.refresh()  // files may have been added in the Files app
+            if !coloring { ShellChoice.shared.updateIcon() }
+        }
         .onOpenURL { library.add([$0]) }
         .fullScreenCover(item: $playing) { PlayerView(game: $0) }
         .confirmationDialog("Remove this game?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),

@@ -33,6 +33,13 @@ struct Shell: Identifiable, Equatable {
 @Observable final class ShellChoice {
     static let shared = ShellChoice()
     var shell: Shell { didSet { UserDefaults.standard.set(shell.name, forKey: "shell") } }
+    /// Gives the app the icon that matches. iOS tells the player when it changes.
+    @MainActor func updateIcon() {
+        let icon = shell == Shell.earthy[0] ? nil : "AppIcon-" + shell.name
+        guard UIApplication.shared.supportsAlternateIcons, UIApplication.shared.alternateIconName != icon else { return }
+        UIApplication.shared.setAlternateIconName(icon)
+    }
+
     private init() {
         let name = UserDefaults.standard.string(forKey: "shell")
         shell = Shell.all.first { $0.name == name } ?? Shell.earthy[0]
