@@ -1,7 +1,6 @@
 import SwiftUI
 
 /// Supplies the hinge's position and whether the phone is shut.
-/// DUO_SDK is set by project.yml when building with the iOS 27.1 SDK or later, which introduced these APIs.
 struct FoldReader<Content: View>: View {
     @Binding var isClosed: Bool
     @ViewBuilder let content: (CGRect?) -> Content
@@ -23,25 +22,14 @@ struct FoldReader<Content: View>: View {
                                         : CGRect(x: s.width / 2 - 20, y: 0, width: 40, height: s.height)
         }
         #endif
-        #if DUO_SDK
-        if #available(iOS 27.1, *) {
-            // Included even when flat, so the picture never sits across the crease.
-            return proxy.reservedRegions(kind: .division, options: .includeInactive).first?.frame
-        }
-        #endif
-        return nil
+        // Included even when flat, so the picture never sits across the crease.
+        return proxy.reservedRegions(kind: .division, options: .includeInactive).first?.frame
     }
 }
 
 private struct HingeWatcher: ViewModifier {
     @Binding var isClosed: Bool
     func body(content: Content) -> some View {
-        #if DUO_SDK
-        if #available(iOS 27.1, *) {
-            content.onHingeChange { _, new in isClosed = new.hinge?.status == .closed }
-        } else { content }
-        #else
-        content
-        #endif
+        content.onHingeChange { _, new in isClosed = new.hinge?.status == .closed }
     }
 }

@@ -1,6 +1,6 @@
 # DuoBoy
 
-Game Boy, Game Boy Color and Game Boy Advance for iPhone Duo: the game above the fold, the controls below. It also runs on iPhones without a fold.
+Game Boy, Game Boy Color and Game Boy Advance for iPhone Duo: the game above the fold, the controls below. It only runs on iPhones that fold.
 
 - Carries on where you left off, with four save slots for each game
 - Bluetooth controllers
@@ -11,7 +11,7 @@ DuoBoy comes with no commercial games. Add `.gb`, `.gbc` and `.gba` files you ha
 
 ## Build it
 
-You need a Mac with Apple silicon, Xcode 27.1 or later (26 works, without the fold), and `brew install cmake xcodegen`.
+You need a Mac with Apple silicon, Xcode 27.1 or later, and `brew install cmake xcodegen`.
 
 ```sh
 git clone --recursive https://github.com/jameskennedy1997/DuoBoy.git
@@ -25,7 +25,8 @@ To run it on a phone, make a `Local.xcconfig` as described in `Config.xcconfig`.
 ## Where things are
 
 - `App/ConsoleLayout.swift`: where everything goes for each way of holding the phone
-- `App/Fold.swift`: reads the hinge (needs the iOS 27.1 SDK or later; ignored on older ones)
+- `App/Fold.swift`: reads the hinge
+- `App/DuoOnly.swift`: turns away iPhones without one
 - `App/Bridge/`: runs mGBA on its own thread, with sound, saves, save slots and carrying on where you left off
 - `App/FixedToHinge.swift`: keeps the game and the lid the one way round, however the phone is turned
 - `App/LidView.swift`: the closed screen
