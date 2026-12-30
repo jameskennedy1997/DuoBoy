@@ -30,14 +30,14 @@ To run it on a phone, make a `Local.xcconfig` as described in `Config.xcconfig`.
 - `App/FixedToHinge.swift`: keeps the game and the lid the one way round, however the phone is turned
 - `App/LidView.swift`: the closed screen
 - `App/LibraryView.swift`: the shelf of games
-- `App/Retro.swift`, `App/ShellBody.swift`: the shell colours, the see-through plastic and the colour picker
+- `App/Retro.swift`, `App/ShellBody.swift`: the shell colors, the see-through plastic and the color picker
 - `App/SlotList.swift`: save slots. Slot 0 is the moment before the last load, for undoing it
 - `App/Gamepad.swift`: Bluetooth controllers
 - `scripts/make-icon.swift`: draws the app icons from the shells in `App/Retro.swift`
 - `project.yml`: generates the Xcode project: `xcodegen generate`
 - `scripts/test-core.sh`: tests the emulator on the Mac with the cartridges in `TestROM/`
 
-## Credits and licence
+## Credits and license
 
 Emulation is by [mGBA](https://mgba.io) 0.11.0 (MPL-2.0), unmodified, in `Vendor/mgba`. mGBA includes inih (New BSD).
 

@@ -29,7 +29,7 @@ struct Shell: Identifiable, Equatable {
     static let all = earthy + seeThrough
 }
 
-/// The colour in use, remembered between launches.
+/// The color in use, remembered between launches.
 @Observable final class ShellChoice {
     static let shared = ShellChoice()
     var shell: Shell { didSet { UserDefaults.standard.set(shell.name, forKey: "shell") } }
@@ -46,7 +46,7 @@ struct Shell: Identifiable, Equatable {
     }
 }
 
-/// The console's colours. The ones that depend on the shell follow the player's choice.
+/// The console's colors. The ones that depend on the shell follow the player's choice.
 enum Retro {
     static var plastic: Shell { ShellChoice.shared.shell }
     static var shellTop: UIColor { rgb(plastic.top) }

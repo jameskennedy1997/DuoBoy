@@ -14,7 +14,7 @@ struct AboutView: View {
                 Section("Open source") {
                     Link("Source code and help", destination: Self.source)
                     Link("Privacy policy", destination: Self.source.appending(path: "blob/main/PRIVACY.md"))
-                    NavigationLink("Licences") { Licences() }
+                    NavigationLink("Licenses") { Licenses() }
                     Text("Emulation is by mGBA.")
                 }
                 Section {
@@ -32,9 +32,9 @@ struct AboutView: View {
         .tint(Color(Retro.stickerInk))
     }
 
-    private struct Licences: View {
+    private struct Licenses: View {
         // In paragraphs, so only the ones on screen are laid out.
-        private let paragraphs = Bundle.main.url(forResource: "Licences", withExtension: "txt")
+        private let paragraphs = Bundle.main.url(forResource: "Licenses", withExtension: "txt")
             .flatMap { try? String(contentsOf: $0, encoding: .utf8) }?.components(separatedBy: "\n\n") ?? []
         var body: some View {
             ScrollView {
@@ -43,7 +43,7 @@ struct AboutView: View {
                 }
                 .padding(20)
             }
-            .navigationTitle("Licences")
+            .navigationTitle("Licenses")
         }
     }
 }

@@ -63,7 +63,7 @@ final class ShellBodyView: UIView {
             c.addPath(CGPath(roundedRect: b, cornerWidth: min(radius, b.width / 2), cornerHeight: min(radius, b.height / 2), transform: nil)); c.fillPath()
         }
         let copper = UIColor(red: 0.85, green: 0.72, blue: 0.42, alpha: 1), metal = UIColor(white: 0.8, alpha: 1)
-        // Mostly the plastic's own colour, or the green would muddy it.
+        // Mostly the plastic's own color, or the green would muddy it.
         box(r, 14, Retro.darker(shell.dark, 0.35))
         box(r, 14, UIColor(red: 0.1, green: 0.4, blue: 0.28, alpha: 0.22))
         c.saveGState()
@@ -140,7 +140,7 @@ struct ShellPicker: View {
                 }
                 .padding(20)
             }
-            .navigationTitle("Console colour")
+            .navigationTitle("Console color")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { dismiss() } }
         }

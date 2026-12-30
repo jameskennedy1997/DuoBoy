@@ -94,12 +94,12 @@ struct LibraryView: View {
                     heading("Your games")
                     Spacer()
                     Button { coloring = true } label: {
-                        Label("Colour", systemImage: "paintpalette.fill").font(.subheadline.bold())
+                        Label("Color", systemImage: "paintpalette.fill").font(.subheadline.bold())
                             .padding(.horizontal, 14).frame(height: 44)
                             .background(Color(Retro.shellDark).opacity(0.55), in: .capsule)
                     }
                     .foregroundStyle(Color(Retro.ink))
-                    .accessibilityLabel("Console colour")
+                    .accessibilityLabel("Console color")
                 }
                 grid {
                     ForEach(library.games) { game in
@@ -310,7 +310,7 @@ private struct EmptySlot: View {
     }
 }
 
-/// A pixel creature and colours made up from the game's name, so each game always gets the same one.
+/// A pixel creature and colors made up from the game's name, so each game always gets the same one.
 private struct StickerArt {
     let rows: [String]
     let paper, ink: Color
